@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zaim’s Manager</title>
-<meta name="theme-color" content="#0a0809">
+<meta name="theme-color" content="#f4f4f5">
+<script>try{ if(localStorage.getItem("zaims-mode")==="dark") document.documentElement.dataset.mode="dark"; }catch(e){}</script>
 <style>
 /* token warna: abu-abu bening, terang & gelap ikut sistem */
 :root{
@@ -691,6 +692,119 @@ main{padding-top:14px}
 .kal-day.warna.today>b{box-shadow:0 0 0 2px #fff}
 #scan{display:block;width:100%;margin-bottom:10px}
 .sem{margin-top:12px;justify-content:center}
+
+/* jadwal & keuangan */
+#jadwal .card.flat{position:relative;margin-top:8px}#jadwal .card.flat>h2{min-height:40px;padding-right:48px}
+#jd-more{position:absolute;right:0;top:0;width:40px;height:40px;background:var(--surf);border:1px solid var(--line);color:var(--accent);z-index:5}
+.act-t{padding-top:12px;word-break:break-word}.act-s{margin:4px 0 12px}
+.act-t+.menu{margin-top:14px}
+.act-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act-stat,.cf-sum,.bal-split{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.act-stat{margin:14px 0;text-align:center;font-size:.76rem;color:var(--muted)}
+.act-stat b{display:block;font-size:1.15rem;color:var(--ink)}.act-stat b.out{color:var(--out)}
+.bal-split span{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:.76rem;color:var(--muted)}
+.bal-split b{display:block;font-size:1rem;color:var(--ink)}
+.cf{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:14px 0 12px}
+.cf-m{border:0;background:transparent;color:var(--muted);font:inherit;padding:6px 0;border-radius:10px;cursor:pointer}
+.cf-m.on{background:var(--soft);color:var(--ink);font-weight:700}
+.cf-bars{display:flex;justify-content:center;align-items:flex-end;gap:3px;height:96px;margin-bottom:6px}
+.cf-bars i{width:9px;min-height:3px;border-radius:4px}.cf-bars .i{background:var(--in)}.cf-bars .o{background:var(--out)}
+.cf-sum b{display:block;font-size:1rem}.cf-sum span:last-child{text-align:right}
+#cf-net.in,.cf-sum .in{color:var(--in)}#cf-net.out,.cf-sum .out{color:var(--out)}
+
+/* tema aksen hitam */
+:root,:root[data-theme="light"],:root[data-theme="dark"],:root:not([data-theme="light"]){--ink:#111113;--muted:#66666d;--bg:#f4f4f5;--surf:#fff;--line:#e4e4e7;--soft:#f0f0f2;--accent:#111113;--on:#fff;--in:#147a4d;--out:#c4333b;--tint:#e7e7ea;--shadow:rgba(0,0,0,.07);--sheet:#fff;--bar:#fff;color-scheme:light}
+body{background:var(--bg)}.bg{display:none}
+li.sc.c-i{--tc:#111113}
+.wallet.glass{background:linear-gradient(135deg,#3a3a40,#161618 55%,#000);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.wallet .orb{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.3),rgba(255,255,255,.08) 45%,transparent 70%)}
+.rise.bal{background:#111113;border-color:#111113;color:#fff}
+.bal .muted,.bal-split span{color:#b4b4bb}.bal-split span{background:#232327}.bal-split b{color:#fff}
+
+/* mode gelap: hitam pekat, teks tidak putih menyilaukan */
+:root[data-mode="dark"]{--ink:#e3e3e6;--muted:#96969e;--bg:#000;--surf:#0d0d0f;--line:#222226;--soft:#17171a;--accent:#e3e3e6;--on:#0a0a0b;--in:#5fbf92;--out:#e8808a;--tint:#1f1f23;--shadow:transparent;--sheet:#0f0f11;--bar:#080809;--field:#17171a;color-scheme:dark}
+:root[data-mode="dark"] li.sc.c-i{--tc:#e3e3e6}
+:root[data-mode="dark"] .wallet.glass{background:linear-gradient(135deg,#1c1c20,#0d0d0f);border:1px solid var(--line);box-shadow:none}
+:root[data-mode="dark"] .wallet::after,:root[data-mode="dark"] .wallet .orb,:root[data-mode="dark"] .fab::after{display:none}
+:root[data-mode="dark"] .wallet :is(.total,.pill,.muted){color:var(--ink)}
+:root[data-mode="dark"] .fab{box-shadow:none!important}
+:root[data-mode="dark"] .rise.bal{background:var(--surf);border-color:var(--line)}
+:root[data-mode="dark"] .bal-split span{background:var(--soft)}
+:root[data-mode="dark"] .addrow button{color:var(--on)!important}
+.wallet #mode-btn{right:64px}
+#mode-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* notes */
+.nx-head{margin-bottom:10px}.nx-head h2{font-size:1.9rem;font-weight:800}
+.nx-ib{flex:none;min-width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.nx-ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nx-ib.on{background:var(--accent);color:var(--on)}
+#nx-opt{background:var(--surf);border:1px solid var(--line)}#nx-opt svg,#nx-more svg{stroke-width:3}
+.nx-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nx-chips .chip{flex:none}
+.nx-list,.nx-grid{background:none;border:0;border-radius:18px;overflow:hidden}
+.nx-list{border:1px solid var(--line);background:var(--surf)}
+.nx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nx-sw{position:relative;overflow:hidden;min-width:0}
+.nx-list .nx-sw+.nx-sw{border-top:1px solid var(--line)}
+.nx-sw[data-side]::before{position:absolute;inset:0;display:flex;align-items:center;padding:0 18px;font-weight:700;color:#fff}
+.nx-sw[data-side="del"]::before{content:"Hapus";justify-content:flex-end;background:#c4333b}
+.nx-sw[data-side="pin"]::before{content:"Sematkan";background:#a86400}
+.nx-sw .nx-row{position:relative;display:flex;gap:12px;align-items:center;background:var(--surf);touch-action:pan-y;transition:transform .15s;user-select:none}
+.nx-sw .nx-row+.nx-row{border:0}
+.nx-tx{flex:1;min-width:0}.nx-row .nx-tx,.nx-row .nx-tx small{display:block}
+.nx-row small{color:var(--muted);font-size:.72rem}
+.nx-row img{width:52px;height:52px;object-fit:cover;border-radius:10px}
+.nx-grid .nx-row{flex-direction:column;align-items:stretch;justify-content:flex-start;height:170px;border:1px solid var(--line);border-radius:18px;padding:12px}
+.nx-grid .nx-tx{display:flex!important;flex-direction:column;min-height:0;height:100%}
+.nx-grid .nx-row .nx-prev{flex:1;white-space:pre-line;overflow:hidden;font-size:.76rem}
+.nx-grid .nx-row img{width:100%;height:56px}
+.nx-edit,.nx-draw{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.nx-edit[hidden],.nx-draw[hidden],.nx-fmt[hidden],.nx-tbl[hidden]{display:none}
+.nx-bar{gap:2px;padding:8px 8px}
+.nx-back{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;padding:10px;cursor:pointer}
+.nx-body{padding:4px 20px 40px;min-height:0}
+.nx-doc{outline:0;min-height:45vh;font-size:1.02rem;line-height:1.55;word-break:break-word;caret-color:var(--accent)}
+.nx-doc h1{font-size:1.65rem;line-height:1.25;margin:4px 0}.nx-doc h2{display:block;font-size:1.28rem;margin:10px 0 2px}.nx-doc h3{font-size:1.1rem}
+.nx-doc pre{font-family:ui-monospace,monospace;font-size:.9rem;white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:8px 10px;margin:4px 0}
+.nx-doc ul,.nx-doc ol{padding-left:24px;margin:4px 0}
+.nx-doc ul.ck{list-style:none;padding-left:0}
+.nx-doc ul.ck ul.ck{padding-left:28px}
+.nx-doc ul.ck>li{position:relative;padding:3px 0 3px 34px}
+.nx-doc ul.ck>li::before{content:"";position:absolute;left:1px;top:6px;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:.8rem;font-weight:800;line-height:1}
+.nx-doc ul.ck>li[data-done]{color:var(--muted);text-decoration:line-through}
+.nx-doc ul.ck>li[data-done]::before{content:"✓";background:var(--accent);border-color:var(--accent);color:var(--on)}
+.nx-doc table{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0}
+.nx-doc td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.nx-foot,.nx-fmt,.nx-tbl{width:100%;max-width:560px;margin:0 auto;background:var(--surf);border-top:1px solid var(--line)}
+.nx-foot{display:flex;justify-content:space-around;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.nx-fmt{padding:8px;display:grid;gap:6px}.nx-fmt>div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nx-fmt button,.nx-tbl button{border:0;border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:.9rem;min-height:40px;cursor:pointer}
+.nx-tbl{display:flex;gap:6px;padding:6px 8px;overflow-x:auto}.nx-tbl button{flex:1 0 auto;padding:0 10px}
+.nx-edit{z-index:28}
+.nx-draw{z-index:45}
+.nx-draw .nx-bar{width:100%}
+.nx-draw canvas{flex:1;min-height:0;width:calc(100% - 16px);max-width:544px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;touch-action:none}
+.nx-pens{display:flex;justify-content:center;gap:12px;align-items:center;padding:12px 8px calc(12px + env(safe-area-inset-bottom,0px))}
+.nx-pens button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--p,var(--soft));cursor:pointer}
+.nx-pens button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.nx-pens .er{width:auto;border-radius:99px;padding:0 12px;color:var(--ink);font:inherit;font-size:.82rem}
+
+.nx-fmt button.on{background:var(--accent);color:var(--on);font-weight:800}
+.nx-fmt button:disabled{opacity:.3}
+.nx-foot .nx-ib.on{background:var(--accent);color:var(--on)}
+.nx-doc:has(>h1:only-child>br:only-child)::before{content:"Ketuk untuk menulis";position:absolute;pointer-events:none;color:var(--muted);font-size:1.65rem;font-weight:700;margin:4px 0;line-height:1.25}
+
+/* inbox beranda */
+.ib-head{display:flex;align-items:center;gap:6px;margin-bottom:12px}.ib-head h2{flex:1}
+#ib-text{min-height:84px;max-height:220px;resize:none;border-radius:14px}
+.ib-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px}
+.ib-all{margin-right:auto;border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;padding:8px 0;cursor:pointer}
+.ib-all[hidden]{display:none}
+#ib-send{min-width:110px}#ib-send:disabled{opacity:.35}
+.ib-item{display:flex;width:100%;gap:12px;align-items:center;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;padding:11px 0;cursor:pointer}
+#ib-list{margin-top:8px}#ib-list:empty{margin:0}
+.ib-item span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-item small{color:var(--muted)}
 </style>
 <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin>
 </head>
@@ -732,19 +846,14 @@ main{padding-top:14px}
   <section id="beranda" class="page active">
     <div class="card glass rise" id="absen" hidden></div>
 
-    <div class="wallet glass rise">
-      <div class="orb"></div>
+    <div class="card glass rise" id="inbox">
+      <div class="ib-head"><h2>Inbox</h2>
       <button class="pf-btn glass" id="pf-btn" type="button" aria-label="Buka profil">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>
-    </button>
-      <span class="pill" id="w-month">Bulan ini</span>
-      <div class="muted" style="margin-top:14px">Uang saat ini</div>
-      <div class="total" id="w-total">Rp0</div>
-      <div class="track" aria-hidden="true"><i class="a" id="w-a"></i><i class="b" id="w-b"></i></div>
-      <div class="legend">
-        <span class="muted">Pemasukan<b class="in" id="w-in">Rp0</b></span>
-        <span class="muted" style="text-align:right">Pengeluaran<b class="out" id="w-out">Rp0</b></span>
-      </div>
+    </button></div>
+      <textarea id="ib-text" rows="3" placeholder="Tulis apa saja" aria-label="Tulis ke Inbox"></textarea>
+      <div class="ib-bar"><button class="ib-all" id="ib-all" type="button">Lihat semua</button><button class="btn pri" id="ib-send" type="button" disabled>Kirim</button></div>
+      <div id="ib-list"></div>
     </div>
 
     <div class="card glass rise" id="aiw">
@@ -764,9 +873,16 @@ main{padding-top:14px}
 
   <!-- KEUANGAN -->
   <section id="keuangan" class="page">
-    <div class="mini">
-      <div class="card glass rise"><div class="muted">Masuk bulan ini</div><div class="v in" id="m-in">Rp0</div></div>
-      <div class="card glass rise"><div class="muted">Keluar bulan ini</div><div class="v out" id="m-out">Rp0</div></div>
+    <div class="card glass rise bal">
+      <div class="muted">Total saldo</div>
+      <div class="total" id="k-total">Rp0</div>
+      <div class="bal-split"><span>Dompet<b id="k-wallet">Rp0</b></span><span>Tabungan<b id="k-sav">Rp0</b></span></div>
+    </div>
+
+    <div class="card glass rise">
+      <div class="row"><h2>Cash flow</h2><b id="cf-net"></b></div>
+      <div class="cf" id="cf"></div>
+      <div class="cf-sum"><span class="muted">Masuk<b class="in" id="cf-in"></b></span><span class="muted">Keluar<b class="out" id="cf-out"></b></span></div>
     </div>
 
     <button class="btn rise" id="scan" type="button">Scan struk</button>
@@ -775,11 +891,6 @@ main{padding-top:14px}
     <div class="card glass rise" id="sav-card">
       <div class="row"><div><h2>Tabungan</h2><div class="muted" id="sav-sum"></div></div><button class="btn sm" id="sav-add" type="button">+ Kantong</button></div>
       <div id="sav-list" style="margin-top:12px"></div>
-    </div>
-
-    <div class="card glass rise">
-      <h2>Pengeluaran per kategori</h2>
-      <div id="cats"></div>
     </div>
 
     <div class="card glass rise">
@@ -806,9 +917,8 @@ main{padding-top:14px}
       <div id="week"></div>
     </div>
 
-    <div class="card glass rise"><div class="row"><h2>Kuliah</h2><button class="btn sm" id="mk-add" type="button">+ Mata kuliah</button></div><div id="mk-box"></div></div>
-
-    <div class="card glass rise" style="padding:5px">
+    
+    <div hidden>
       <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload file"><span>Belum ada file · ketuk untuk menambah</span></div>
       <input type="file" id="mfile" multiple hidden>
       <div class="gal"><div class="car" id="car" hidden></div><div class="dots" id="dots"></div></div>
@@ -866,11 +976,9 @@ main{padding-top:14px}
 
   <!-- NOTES -->
   <section id="notes" class="page">
+    <div class="row nx-head"><h2>Notes</h2><button class="nx-ib" id="nx-opt" type="button" aria-label="Opsi Notes"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div>
     <input class="nx-search" id="nx-q" type="search" placeholder="Cari catatan" aria-label="Cari catatan" autocomplete="off">
-    <div class="filters" id="nx-filters">
-      <button class="chip on" type="button" data-f="all">Catatan</button>
-      <button class="chip" type="button" data-f="trash">Baru dihapus</button>
-    </div>
+    <div class="filters nx-chips" id="nx-filters"></div>
     <div id="nx-out"></div>
     <button class="fab" id="nx-new" type="button" aria-label="Catatan baru">
       <svg viewBox="0 0 24 24"><path d="M12 20h8M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4z"/></svg>
@@ -1034,20 +1142,39 @@ main{padding-top:14px}
 
 <div class="nx-edit" id="nx-edit" role="dialog" aria-label="Editor catatan" hidden>
   <div class="nx-bar">
-    <button class="btn" id="nx-back" type="button">‹ Notes</button><span class="sp"></span>
-    <button class="btn" id="nx-todo" type="button">Checklist</button>
-    <button class="btn" id="nx-pin" type="button">Sematkan</button>
-    <button class="btn" id="nx-more" type="button" aria-label="Menu catatan">⋯</button>
+    <button class="nx-back" id="nx-back" type="button">‹ Notes</button><span class="sp"></span>
+    <button class="nx-ib" id="nx-undo" type="button" aria-label="Urungkan" data-cmd="undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="nx-ib" id="nx-redo" type="button" aria-label="Ulangi" data-cmd="redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="nx-ib" id="nx-share" type="button" aria-label="Bagikan"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg></button>
+    <button class="nx-ib" id="nx-more" type="button" aria-label="Menu catatan"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
   </div>
   <div class="nx-body" id="nx-body">
     <div class="muted nx-date" id="nx-date"></div>
-    <textarea id="nx-text" placeholder="Judul di baris pertama, lalu isi catatan" aria-label="Isi catatan"></textarea>
-    <div id="nx-items"></div>
+    <div id="nx-text" class="nx-doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Isi catatan"></div>
     <div class="nx-links" id="nx-links"></div>
     <div class="nx-photos" id="nx-photos"></div>
   </div>
-  <div class="nx-foot"><button class="btn" id="nx-foto" type="button">Tambah foto</button><input type="file" id="nx-file" accept="image/*" multiple hidden>
-    <button class="btn" id="nx-mic" type="button" aria-pressed="false">Dikte suara</button></div>
+  <div class="nx-tbl" id="nx-tbl" hidden><button type="button" data-cmd="row" aria-label="Tambah baris">+ Baris</button><button type="button" data-cmd="col" aria-label="Tambah kolom">+ Kolom</button><button type="button" data-cmd="delrow" aria-label="Hapus baris">− Baris</button><button type="button" data-cmd="delcol" aria-label="Hapus kolom">− Kolom</button><button type="button" data-cmd="deltable" aria-label="Hapus tabel">Hapus</button></div>
+  <div class="nx-fmt" id="nx-fmt" hidden>
+    <div><button type="button" data-cmd="formatBlock" data-val="h1" aria-label="Judul">Judul</button><button type="button" data-cmd="formatBlock" data-val="h2" aria-label="Subjudul">Subjudul</button><button type="button" data-cmd="formatBlock" data-val="div" aria-label="Isi">Isi</button><button type="button" data-cmd="formatBlock" data-val="pre" aria-label="Mono">Mono</button></div>
+    <div><button type="button" data-cmd="bold" aria-label="Tebal"><b>B</b></button><button type="button" data-cmd="italic" aria-label="Miring"><i>I</i></button><button type="button" data-cmd="underline" aria-label="Garis bawah"><u>U</u></button><button type="button" data-cmd="strikeThrough" aria-label="Coret"><s>S</s></button></div>
+    <div><button type="button" data-cmd="bullet" aria-label="Daftar butir">•≡</button><button type="button" data-cmd="insertOrderedList" aria-label="Daftar angka">1.≡</button><button type="button" data-cmd="outdent" aria-label="Kurangi indentasi">⇤</button><button type="button" data-cmd="indent" aria-label="Tambah indentasi">⇥</button></div>
+  </div>
+  <div class="nx-foot">
+    <button class="nx-ib" id="nx-aa" type="button" aria-label="Format teks">Aa</button>
+    <button class="nx-ib" id="nx-todo" type="button" aria-label="Checklist" data-cmd="check"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><path d="m4.8 17 1.6 1.6 3-3.2M12 7h9M12 17h9"/></svg></button>
+    <button class="nx-ib" id="nx-table" type="button" aria-label="Tabel" data-cmd="table"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M12 4v16"/></svg></button>
+    <button class="nx-ib" id="nx-foto" type="button" aria-label="Foto"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    <button class="nx-ib" id="nx-pen" type="button" aria-label="Gambar"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>
+    <button class="nx-ib" id="nx-mic" type="button" aria-label="Dikte suara" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <input type="file" id="nx-file" accept="image/*" multiple hidden>
+  </div>
+</div>
+
+<div class="nx-draw" id="nx-draw" hidden>
+  <div class="nx-bar"><button class="nx-back" id="dw-x" type="button">Batal</button><span class="sp"></span><button class="nx-back" id="dw-undo" type="button">Urungkan</button><button class="nx-back" id="dw-ok" type="button">Selesai</button></div>
+  <canvas></canvas>
+  <div class="nx-pens"><button type="button" data-pen="#111113,4" aria-label="Hitam" class="on" style="--p:#111113"></button><button type="button" data-pen="#e5484d,4" aria-label="Merah" class="" style="--p:#e5484d"></button><button type="button" data-pen="#0a7cff,4" aria-label="Biru" class="" style="--p:#0a7cff"></button><button type="button" data-pen="#0f9d68,4" aria-label="Hijau" class="" style="--p:#0f9d68"></button><button type="button" data-pen="#ffd43b,14" aria-label="Stabilo" class="" style="--p:#ffd43b"></button><button type="button" data-pen="#ffffff,22" class="er">Hapus</button></div>
 </div>
 
 <div class="sheet" id="xf" style="z-index:34"><form class="glass blur" id="xf-form" novalidate>
@@ -1154,32 +1281,33 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
 /* ---------- render ---------- */
 function renderHome(){
   const inc = sum(state.tx, "in"), out = sum(state.tx, "out"), bal = inc - out, tot = inc + out;
-  tween($("w-total"), bal); $("w-total").classList.toggle("neg", bal < 0);
-  $("w-in").textContent = rp(inc); $("w-out").textContent = rp(out);
-  $("w-a").style.transform = "scaleX(" + (tot ? inc / tot : 0) + ")";
-  $("w-b").style.transform = "scaleX(" + (tot ? out / tot : 0) + ")";
-  const m = state.tx.filter(inMonth);
-  $("m-in").textContent = rp(sum(m, "in")); $("m-out").textContent = rp(sum(m, "out"));
-  $("w-month").textContent = new Date().toLocaleDateString("id-ID", { month:"long", year:"numeric" });
 }
 
-function renderCats(){
-  const by = {};
-  state.tx.filter(x => x.type === "out" && inMonth(x)).forEach(x => by[x.cat] = (by[x.cat] || 0) + x.amt);
-  const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), box = $("cats");
-  box.innerHTML = "";
-  if (!rows.length){ box.innerHTML = '<div class="empty">Belum ada pengeluaran bulan ini.</div>'; return; }
-  rows.forEach(([c, v]) => {
-    const d = document.createElement("div"); d.className = "cat";
-    const r = document.createElement("div"); r.className = "row";
-    const a = document.createElement("span"); a.textContent = c;
-    const b = document.createElement("b"); b.textContent = rp(v);
-    r.append(a, b);
-    const bar = document.createElement("div"); bar.className = "bar";
-    const i = document.createElement("i"); bar.appendChild(i);
-    d.append(r, bar); box.appendChild(d); grow(i, v / rows[0][1]);
+let cfSel = null;
+function renderFlow(){
+  const wallet = sum(state.tx, "in") - sum(state.tx, "out"), saved = savs().reduce((t, g) => t + (+g.saved || 0), 0);
+  $("k-total").textContent = rp(wallet + saved); $("k-wallet").textContent = rp(wallet); $("k-sav").textContent = rp(saved);
+  // setor/tarik tabungan hanya pindah kantong, jadi tidak dihitung sebagai arus kas
+  const real = state.tx.filter(x => !txLink(x.id)), now = new Date();
+  const months = [5,4,3,2,1,0].map(n => {
+    const d = new Date(now.getFullYear(), now.getMonth() - n, 1), key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    const m = real.filter(x => x.date.slice(0, 7) === key);
+    return { key, label:d.toLocaleDateString("id-ID", { month:"short" }), inc:sum(m, "in"), out:sum(m, "out") };
   });
+  const sel = months.find(m => m.key === cfSel) || months[5], max = Math.max(1, ...months.flatMap(m => [m.inc, m.out])), net = sel.inc - sel.out;
+  const box = $("cf"); box.innerHTML = "";
+  months.forEach(m => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "cf-m" + (m === sel ? " on" : "");
+    b.setAttribute("aria-label", m.label + ", masuk " + rp(m.inc) + ", keluar " + rp(m.out)); b.setAttribute("aria-pressed", m === sel);
+    b.innerHTML = '<span class="cf-bars"><i class="i" style="height:' + (m.inc / max * 100) + '%"></i><i class="o" style="height:' + (m.out / max * 100) + '%"></i></span><small>' + m.label + '</small>';
+    b.addEventListener("click", () => { cfSel = m.key; renderFlow(); });
+    box.appendChild(b);
+  });
+  $("cf-net").textContent = (net > 0 ? "+" : "") + rp(net); $("cf-net").className = net < 0 ? "out" : "in";
+  $("cf-in").textContent = rp(sel.inc); $("cf-out").textContent = rp(sel.out);
 }
+
+function renderCats(){ renderFlow(); }
 
 var dupAt = 0;
 function renderList(){
@@ -1297,6 +1425,7 @@ addEventListener("keydown", e => { if (e.key === "Escape"){ closeSheet(); closeS
 function savs(){ if (!Array.isArray(state.savings)) state.savings = []; return state.savings; }
 function renderSav(){
   const box = $("sav-list"); if (!box) return;
+  renderFlow();
   const list = savs(), tot = list.reduce((s, g) => s + g.saved, 0);
   $("sav-sum").textContent = list.length ? "Total " + rp(tot) : "";
   box.innerHTML = "";
@@ -1777,8 +1906,7 @@ function renderItems(d, ul, newId){
       const c = it.course, t = v => v.replace(":", ".");
       li.className = "sc c-g";
       const st = mkEl("div", "st"); st.append(mkEl("b", "tt", c.name), metaEl([c.room && { txt:c.room }, c.lecturer && { txt:c.lecturer }, bentrok(d, it) && { txt:"Bentrok: " + bentrok(d, it), cls:"late" }]));
-      const head = mkEl("div", "sh"); head.append(st, kebab("Menu mata kuliah", () => openMenu(c.name, "Edit", "Hapus mata kuliah",
-        () => courseForm(c), () => { state.courses = xa("courses").filter(x => x.id !== c.id); xSave(); toast("Mata kuliah dihapus"); })));
+      const head = mkEl("div", "sh"); head.append(st, kebab("Menu mata kuliah", () => courseMenu(c.id)));
       li.append(mkEl("span", "tg", "Kuliah"), head);
       if (c.start) li.appendChild(timeBox(slot("Mulai", t(c.start)), c.end ? slot("Selesai", t(c.end)) : null));
       ul.appendChild(li); return;
@@ -2104,6 +2232,27 @@ function renderAgenda(){
   });
 }
 $("pf-btn").addEventListener("click", () => { buzz(); go("profil", 0); });
+const modeBtn = document.createElement("button");
+modeBtn.id = "mode-btn"; modeBtn.type = "button"; modeBtn.className = "pf-btn";
+$("pf-btn").before(modeBtn);
+function setMode_(dark){
+  if (dark) document.documentElement.dataset.mode = "dark"; else delete document.documentElement.dataset.mode;
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#000000" : "#f4f4f5";
+  modeBtn.setAttribute("aria-label", dark ? "Ganti ke mode terang" : "Ganti ke mode gelap");
+  modeBtn.innerHTML = '<svg viewBox="0 0 24 24">' + (dark ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>' : '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>') + '</svg>';
+}
+function applyTheme(){
+  const t = state.theme || (() => { try{ return localStorage.getItem("zaims-mode"); }catch(e){ return null; } })();
+  setMode_(t === "dark");
+  if (t) try{ localStorage.setItem("zaims-mode", t); }catch(e){}
+}
+applyTheme();
+modeBtn.addEventListener("click", () => {
+  const dark = document.documentElement.dataset.mode !== "dark"; buzz(); setMode_(dark);
+  state.theme = dark ? "dark" : "light";
+  try{ localStorage.setItem("zaims-mode", state.theme); }catch(e){}
+  save();
+});
 function wipeFinance(withSavings){
   state.tx = []; if (withSavings) state.savings = [];
   save(); flushNow(); buzz(); renderAll();
@@ -2456,173 +2605,6 @@ bindField($("t-do-b"), $("t-do"), "date", "Pilih tanggal", "Kerjakan pada");
 bindField($("t-dotm-b"), $("t-dotm"), "time", "Pilih jam", "Jam mengerjakan");
 bindField($("f-date-b"), $("f-date"), "date", "Pilih tanggal", "Tanggal transaksi");
 
-/* ---------- NOTES ---------- */
-let nxNote = null, nxFlt = "all", nxPushed = false, nxSkip = 0;   // nxNote = salinan catatan yang sedang dibuka
-const NX_KEEP = 30 * 864e5;
-function nxAll(){
-  if (!Array.isArray(state.notes)) state.notes = [];
-  const old = state.notes.filter(n => n.deleted && Date.now() - n.deleted >= NX_KEEP);
-  if (old.length){ state.notes = state.notes.filter(n => !old.includes(n)); old.forEach(dropPhotos); }
-  return state.notes;
-}
-const nxCopy = n => JSON.parse(JSON.stringify(n));
-const nxHas = n => !!(n.body.trim() || n.items.some(i => i.t.trim()) || (n.photos || []).length);
-const gallery = () => media.filter(m => !m.note);
-const nxSort = n => n.items.sort((a, b) => a.done - b.done);   // yang selesai turun ke bawah
-function dropPhotos(n){ media.filter(m => m.note === n.id).forEach(removeMedia); }
-function nxLinks(){
-  const box = $("nx-links"); box.innerHTML = "";
-  const text = [nxNote.body, ...nxNote.items.map(i => i.t)].join(" ");
-  [...new Set(text.match(/\bhttps?:\/\/[^\s<>"']+|\bwww\.[^\s<>"']+/gi) || [])].forEach(raw => {
-    const u = raw.replace(/[.,;:!?)\]]+$/, ""), a = mkEl("a", "", u);
-    a.href = /^www\./i.test(u) ? "https://" + u : u; a.target = "_blank"; a.rel = "noopener noreferrer"; box.appendChild(a);
-  });
-}
-function nxPhotos(){
-  if (!nxNote) return;
-  const box = $("nx-photos"); box.innerHTML = "";
-  (nxNote.photos || []).forEach(id => {
-    const m = media.find(x => x.id === id), cell = mkEl("div", "nx-ph");
-    if (m && m.url){ const im = mkEl("img"); im.src = m.url; im.alt = "Foto catatan"; im.addEventListener("click", () => { $("nx-zoom").firstElementChild.src = m.url; $("nx-zoom").hidden = false; }); cell.appendChild(im); }
-    else cell.appendChild(mkEl("span", "muted", "Memuat foto…"));
-    const x = mkEl("button", "x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Hapus foto");
-    x.addEventListener("click", () => openMenu("Hapus foto ini?", null, "Hapus foto", null, () => {
-      if (!nxNote) return;
-      nxNote.photos = nxNote.photos.filter(p => p !== id); nxStore(); if (m) removeMedia(m); nxPhotos();
-    }));
-    cell.appendChild(x); box.appendChild(cell);
-  });
-}
-async function nxAddPhotos(files){
-  if (!nxNote) return;
-  const note = nxNote;
-  for (const f of files){
-    try{
-      const blob = await compressImage(normFile(f)), id = nid();
-      const m = { id, name:"catatan-" + id + ".jpg", kind:"image", blob, url:URL.createObjectURL(blob), path:null, note:note.id };
-      media.push(m); dbPut(m);
-      const open = nxNote && nxNote.id === note.id, target = open ? nxNote : nxAll().find(n => n.id === note.id) || note;
-      target.photos = (target.photos || []).concat(id);
-      if (open) nxStore();
-      else { target.updated = Date.now(); if (!nxAll().includes(target)) state.notes.push(target); save(); }
-    }catch(e){ toast("Foto tidak bisa dibuka, coba foto lain"); }
-  }
-  nxPhotos(); renderNotes(); uploadPending();
-}
-let nidLast = 0; const nid = () => (nidLast = Math.max(Date.now(), nidLast + 1));
-function nxLines(n){ return n.body.split("\n").concat(n.items.map(i => i.t)).map(x => x.trim()).filter(Boolean); }
-function nxGroup(n){
-  if (n.pin) return "Disematkan";
-  const day = iso(new Date(n.updated)), diff = -dayDiff(day);
-  if (diff <= 0) return "Hari ini";
-  if (diff === 1) return "Kemarin";
-  if (diff <= 7) return "7 hari sebelumnya";
-  if (diff <= 30) return "30 hari sebelumnya";
-  return new Date(n.updated).toLocaleDateString("id-ID", { month:"long", year:"numeric" });
-}
-function renderNotes(){
-  const all = nxAll(), q = $("nx-q").value.trim().toLowerCase(), trash = nxFlt === "trash", out = $("nx-out");
-  const rows = all.filter(n => !!n.deleted === trash && (!q || nxLines(n).join(" ").toLowerCase().includes(q)))
-    .sort((a, b) => (trash ? 0 : (b.pin ? 1 : 0) - (a.pin ? 1 : 0)) || b.updated - a.updated);
-  out.innerHTML = "";
-  if (!rows.length){ out.appendChild(mkEl("div", "empty", q ? "Tidak ada yang cocok" : trash ? "Tidak ada catatan yang baru dihapus" : "Belum ada catatan. Ketuk tombol pensil untuk menulis.")); return; }
-  let last = "", box = null;
-  rows.forEach(n => {
-    const g = trash ? "Dihapus permanen setelah 30 hari" : nxGroup(n);
-    if (g !== last){ last = g; box = mkEl("div", "nx-list"); out.append(mkEl("h3", "nx-group", g), box); }
-    const lines = nxLines(n), b = mkEl("button", "nx-row"); b.type = "button";
-    const when = new Date(n.updated), date = iso(when) === today() ? when.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit" }) : fmtShort(iso(when));
-    b.append(mkEl("b", "", lines[0] || "Catatan baru"), mkEl("span", "", date + "  " + (lines[1] || "Tanpa teks tambahan")));
-    b.addEventListener("click", () => {
-      buzz();
-      if (!n.deleted){ nxOpen(n); return; }
-      openMenu(lines[0] || "Catatan", "Pulihkan", "Hapus permanen",
-        () => { const x = nxAll().find(z => z.id === n.id); if (x){ delete x.deleted; x.updated = Date.now(); save(); renderNotes(); toast("Catatan dipulihkan"); } },
-        () => { state.notes = nxAll().filter(z => z.id !== n.id); dropPhotos(n); save(); flushNow(); renderNotes(); toast("Dihapus permanen"); });
-    });
-    box.appendChild(b);
-  });
-  out.appendChild(mkEl("div", "muted nx-count", rows.length + " catatan"));
-}
-function nxStore(){   // simpan otomatis setiap ada perubahan; catatan kosong tidak disimpan
-  if (!nxNote) return;
-  const all = nxAll(), i = all.findIndex(n => n.id === nxNote.id);
-  nxNote.updated = Date.now();
-  if (nxHas(nxNote)){ if (i < 0) all.push(nxCopy(nxNote)); else all[i] = nxCopy(nxNote); }
-  else if (i >= 0) all.splice(i, 1);
-  else return;
-  save(); nxDate(); nxLinks();
-}
-function nxDate(){ $("nx-date").textContent = new Date(nxNote.updated).toLocaleString("id-ID", { dateStyle:"long", timeStyle:"short" }) + ", " + (nxLines(nxNote).join(" ").match(/\S+/g) || []).length + " kata"; }
-function nxGrow(){ const t = $("nx-text"), b = $("nx-body"), y = b.scrollTop; t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; b.scrollTop = y; }
-function nxItems(focus){
-  const box = $("nx-items"); box.innerHTML = "";
-  nxNote.items.forEach((it, i) => {
-    const row = mkEl("div", "nx-item" + (it.done ? " done" : ""));
-    const c = mkEl("button", "nx-check", it.done ? "✓" : ""); c.type = "button"; c.setAttribute("role", "checkbox"); c.setAttribute("aria-checked", it.done); c.setAttribute("aria-label", "Selesai");
-    const inp = mkEl("input"); inp.value = it.t; inp.placeholder = "Item"; inp.setAttribute("aria-label", "Item checklist");
-    const x = mkEl("button", "nx-rm", "✕"); x.type = "button"; x.setAttribute("aria-label", "Hapus item");
-    c.addEventListener("click", () => { it.done = !it.done; nxSort(nxNote); buzz(); nxStore(); nxItems(); });
-    x.addEventListener("click", () => { nxNote.items.splice(i, 1); nxStore(); nxItems(); });
-    inp.addEventListener("input", () => { it.t = inp.value; nxStore(); });
-    inp.addEventListener("keydown", e => {
-      if (e.isComposing) return;
-      if (e.key === "Enter"){ e.preventDefault(); nxNote.items.splice(i + 1, 0, { t:"", done:false }); nxStore(); nxItems(i + 1); }
-      else if (e.key === "Backspace" && !inp.value){ e.preventDefault(); nxNote.items.splice(i, 1); nxStore(); nxItems(i - 1); }
-    });
-    row.append(c, inp, x); box.appendChild(row);
-  });
-  if (focus != null){ const el = box.querySelectorAll("input")[focus]; (el || $("nx-text")).focus(); }
-}
-function nxFill(){
-  $("nx-text").value = nxNote.body; $("nx-pin").textContent = nxNote.pin ? "Lepas" : "Sematkan";
-  nxSort(nxNote); nxDate(); nxItems(); nxLinks(); nxPhotos(); nxGrow();
-}
-function nxOpen(n){
-  nxNote = n ? nxCopy(n) : { id:Date.now(), body:"", items:[], pin:false, updated:Date.now() };
-  $("nx-edit").hidden = false; document.body.style.overflow = "hidden"; $("nx-body").scrollTop = 0; nxFill();
-  nxPushed = false;
-  if (!n) $("nx-text").focus();
-}
-function nxClose(fromBack){
-  if (!nxNote) return;
-  dikteStop(); nxNote = null; $("nx-edit").hidden = true; document.body.style.overflow = ""; document.activeElement && document.activeElement.blur();
-  if (nxPushed && !fromBack){ nxSkip++; history.back(); }
-  nxPushed = false; flushNow(); renderNotes();
-}
-function nxSync(){   // data berubah dari perangkat lain atau dari luar editor
-  if (nxNote){
-    const n = nxAll().find(x => x.id === nxNote.id);
-    if (n && n.deleted) nxClose();
-    else if (n && n.updated > nxNote.updated){ nxNote = nxCopy(n); nxFill(); }
-  }
-  renderNotes();
-}
-$("nx-new").addEventListener("click", () => { buzz(); nxFlt = "all"; document.querySelectorAll("#nx-filters .chip").forEach(c => c.classList.toggle("on", c.dataset.f === "all")); nxOpen(); });
-$("nx-back").addEventListener("click", () => nxClose());
-$("nx-foto").addEventListener("click", () => $("nx-file").click());
-$("nx-file").addEventListener("change", e => { const f = [...e.target.files]; e.target.value = ""; nxAddPhotos(f); });
-$("nx-zoom").addEventListener("click", () => { $("nx-zoom").hidden = true; });
-$("nx-q").addEventListener("input", renderNotes);
-document.querySelectorAll("#nx-filters .chip").forEach(c => c.addEventListener("click", () => {
-  nxFlt = c.dataset.f; document.querySelectorAll("#nx-filters .chip").forEach(x => x.classList.toggle("on", x === c)); buzz(); renderNotes();
-}));
-$("nx-text").addEventListener("input", () => { nxNote.body = $("nx-text").value; nxGrow(); nxStore(); });
-$("nx-todo").addEventListener("click", () => { nxNote.items.push({ t:"", done:false }); buzz(); nxItems(nxNote.items.length - 1); });
-$("nx-pin").addEventListener("click", () => {
-  if (!nxHas(nxNote)){ toast("Tulis sesuatu dulu"); return; }
-  nxNote.pin = !nxNote.pin; buzz(); nxStore(); $("nx-pin").textContent = nxNote.pin ? "Lepas" : "Sematkan";
-});
-$("nx-more").addEventListener("click", () => {
-  if (!nxHas(nxNote)){ nxClose(); return; }
-  openMenu(nxLines(nxNote)[0], "Salin teks", "Hapus catatan",
-    async () => {
-      const text = [nxNote.body, ...nxNote.items.map(i => (i.done ? "☑ " : "☐ ") + i.t)].filter(Boolean).join("\n");
-      try{ await navigator.clipboard.writeText(text); toast("Teks disalin"); }catch(e){ toast("Gagal menyalin"); }
-    },
-    () => { nxNote.deleted = Date.now(); nxStore(); nxClose(); toast("Dipindah ke Baru dihapus"); });
-});
-
 /* ---------- KULIAH, ABSENSI, KEBIASAAN, TIDUR ---------- */
 const xa = k => Array.isArray(state[k]) ? state[k] : (state[k] = []);
 let xfDone = null;
@@ -2686,58 +2668,489 @@ function xHead(box, title, sub, label, editLabel, onEdit, onDel){
   const row = mkEl("div", "row"), t = mkEl("div"); t.append(mkEl("b", "", title), mkEl("small", "", sub));
   row.append(t, kebab(label, () => openMenu(title, editLabel, "Hapus", onEdit, onDel))); box.appendChild(row);
 }
-let mkDay = null, mkOpen = null;
 function setSem(v){
   if (v) state.semEnd = v; else delete state.semEnd;
   xSave(); toast(v ? "Kuliah sampai " + fmtD(v) : "Batas semester dihapus");
 }
-function xRender(){
-  const mk = $("mk-box"); mk.innerHTML = "";
-  const cs = xa("courses").slice().sort((a, b) => a.day - b.day || (a.start || "").localeCompare(b.start || ""));
-  if (!cs.length) mk.appendChild(mkEl("div", "empty", "Belum ada mata kuliah."));
-  const sem = mkEl("button", "field sem" + (state.semEnd ? " has" : ""), state.semEnd ? (lewatSem(today()) ? "Semester selesai " : "Akhir semester ") + fmtD(state.semEnd) : "Atur akhir semester");
-  sem.type = "button"; sem.addEventListener("click", () => { buzz(); pkCurrent = state.semEnd || ""; openPicker("date", pkCurrent, setSem, "Akhir semester"); });
-  mk.appendChild(sem);
-  const has = [...new Set(cs.map(c => c.day))], now = (new Date().getDay() + 6) % 7;
-  if (mkDay === null) mkDay = has.includes(now) ? now : -1;
-  if (mkDay >= 0 && !has.includes(mkDay)) mkDay = -1;
-  if (has.length > 1){
-    const bar = mkEl("div", "mk-days");
-    [-1, ...has].forEach(d => {
-      const b = mkEl("button", "chip" + (d === mkDay ? " on" : ""), d < 0 ? "Semua " + cs.length : DAYS[d]);
-      b.type = "button"; b.addEventListener("click", () => { mkDay = d; xRender(); }); bar.appendChild(b);
-    });
-    mk.appendChild(bar);
-  }
-  cs.filter(c => mkDay < 0 || c.day === mkDay).forEach(c => {
-    const box = mkEl("div", "xc"), date = lastClass(c), left = c.max - skipped(c);
-    xHead(box, c.name, [DAYS[c.day] + (c.start ? " " + c.start + (c.end ? "–" + c.end : "") : ""), c.room, c.lecturer].filter(Boolean).join(", "), "Menu mata kuliah", "Edit",
-      () => courseForm(c), () => { state.courses = xa("courses").filter(x => x.id !== c.id); xSave(); });
-    box.appendChild(mkEl("small", left < 0 ? "out" : "", left < 0 ? "Melewati jatah bolos " + (-left) + " kali" : "Sisa jatah bolos " + left + " dari " + c.max));
-    const marks = Object.values(c.log || {});
-    if (marks.length) box.appendChild(mkEl("small", "", "Kehadiran " + Math.round(marks.filter(v => v === "h").length / marks.length * 100) + "% dari " + marks.length + " pertemuan tercatat"));
-    box.appendChild(mkEl("small", "", "Absen " + fmtD(date) + ":"));
-    const row = mkEl("div", "xrow"), cur = (c.log || {})[date];
-    Object.entries(ABSEN).forEach(([k, t]) => row.appendChild(xButton(t, cur === k, () => mark(c.id, date, cur === k ? "" : k))));
-    row.appendChild(xButton("Tanggal lain", false, () => xForm("Absen " + c.name, [["date","Tanggal","date",date],["st","Status","",0,["Hadir","Bolos","Izin","Kosongkan"]]], r => {
-      if (!r.date || r.date > today()) return "Pilih tanggal yang sudah lewat atau hari ini";
+const actEl = mkEl("div", "sheet"), actBox = mkEl("div", "glass blur");
+actEl.style.zIndex = 50; actEl.appendChild(actBox); document.body.appendChild(actEl);
+let actCourse = null, actAt = 0;
+function closeAct(){ actEl.classList.remove("show"); actCourse = null; }
+actEl.addEventListener("click", e => { if (e.target === actEl) closeAct(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeAct(); });
+const actBtn = (text, fn, cls) => { const b = xButton(text, false, () => { if (Date.now() - actAt > 300) fn(); }); b.className = "btn" + (cls ? " " + cls : ""); return b; };
+function actHead(title, sub){
+  actBox.replaceChildren(mkEl("div", "grab"), mkEl("h2", "act-t", title));
+  if (sub) actBox.appendChild(mkEl("div", "muted act-s", sub));
+}
+const later = fn => { closeAct(); setTimeout(fn, 60); };
+function courseMenu(id){ actCourse = id; actAt = Date.now(); drawCourse(); actEl.classList.add("show"); }
+function drawCourse(){
+  const c = xa("courses").find(x => x.id === actCourse); if (!c) return closeAct();
+  const date = lastClass(c), cur = (c.log || {})[date], left = c.max - skipped(c), marks = Object.values(c.log || {});
+  actHead(c.name, "Absen " + fmtD(date));
+  const seg = mkEl("div", "act-3");
+  Object.entries(ABSEN).forEach(([k, t]) => seg.appendChild(actBtn(t, () => { mark(c.id, date, cur === k ? "" : k); drawCourse(); }, cur === k ? "on" : "")));
+  const stat = mkEl("div", "act-stat");
+  [["Sisa bolos", left + "/" + c.max, left < 0], ["Kehadiran", marks.length ? Math.round(marks.filter(v => v === "h").length / marks.length * 100) + "%" : "–"], ["Tercatat", marks.length]].forEach(([l, v, bad]) => {
+    const d = mkEl("span", "", l); d.appendChild(mkEl("b", bad ? "out" : "", String(v))); stat.appendChild(d);
+  });
+  const list = mkEl("div", "menu");
+  list.append(
+    actBtn("Absen tanggal lain", () => later(() => xForm("Absen " + c.name, [["date","Tanggal","date",date],["st","Status","",0,["Hadir","Bolos","Izin","Kosongkan"]]], r => {
+      if (!r.date || r.date > today()) return "Pilih hari ini atau sebelumnya";
       mark(c.id, r.date, ["h","a","i",""][+r.st]);
-    })));
-    box.appendChild(row);
-    const item = mkEl("div", "mk"), head = mkEl("button", "mk-head"), name = mkEl("span", "mk-name"), open = mkOpen === c.id;
-    name.append(mkEl("b", "", c.name), mkEl("small", "", [mkDay < 0 ? DAYS[c.day] : "", c.room].filter(Boolean).join(", ")));
-    head.type = "button"; head.setAttribute("aria-expanded", open);
-    head.append(mkEl("span", "mk-time", c.start || "–"), name, mkEl("span", "mk-left" + (left < 0 ? " out" : ""), "Bolos " + left + "/" + c.max));
-    head.addEventListener("click", () => { mkOpen = open ? null : c.id; xRender(); });
-    box.hidden = !open;
-    item.append(head, box); mk.appendChild(item);
+    }))),
+    actBtn("Edit", () => later(() => courseForm(c))));
+  const del = actBtn("Hapus", () => {
+    if (!del.classList.contains("armed")){ del.classList.add("armed"); del.textContent = "Ketuk lagi untuk hapus"; return; }
+    closeAct(); state.courses = xa("courses").filter(x => x.id !== c.id); xSave(); toast("Mata kuliah dihapus");
+  }, "danger");
+  list.appendChild(del);
+  actBox.append(seg, stat, list);
+}
+function jadwalMenu(){
+  actCourse = null; actAt = Date.now(); actHead("Jadwal");
+  const list = mkEl("div", "menu");
+  list.append(
+    actBtn("Tambah mata kuliah", () => later(() => courseForm()), "pri"),
+    actBtn(state.semEnd ? "Akhir semester: " + fmtShort(state.semEnd) : "Atur akhir semester", () => later(() => { pkCurrent = state.semEnd || ""; openPicker("date", pkCurrent, setSem, "Akhir semester"); })));
+  actBox.appendChild(list); actEl.classList.add("show");
+}
+function xRender(){}
+const jdMore = kebab("Menu jadwal", jadwalMenu); jdMore.id = "jd-more";
+document.querySelector("#jadwal .card.flat").appendChild(jdMore);
+
+/* ---------- NOTES ---------- */
+let nxNote = null, nxFlt = "all", nxPushed = false, nxSkip = 0;   // nxNote = salinan catatan yang sedang dibuka
+const NX_KEEP = 30 * 864e5;
+function nxAll(){
+  if (!Array.isArray(state.notes)) state.notes = [];
+  const old = state.notes.filter(n => n.deleted && Date.now() - n.deleted >= NX_KEEP);
+  if (old.length){ state.notes = state.notes.filter(n => !old.includes(n)); old.forEach(dropPhotos); }
+  return state.notes;
+}
+const nxCopy = n => JSON.parse(JSON.stringify(n));
+const nxHas = n => !!(n.body.trim() || n.items.some(i => i.t.trim()) || (n.photos || []).length || /<table/.test(n.html || ""));
+const gallery = () => media.filter(m => !m.note);
+function dropPhotos(n){ media.filter(m => m.note === n.id).forEach(removeMedia); }
+let nidLast = 0; const nid = () => (nidLast = Math.max(Date.now(), nidLast + 1));
+function nxLines(n){ return n.body.split("\n").concat(n.items.map(i => i.t)).map(x => x.trim()).filter(Boolean); }
+
+/* isi kaya (html) + salinan teks polos (body, items) untuk pencarian & asisten */
+const nxSig = n => { const s = JSON.stringify([n.body, n.items.map(i => [i.t, !!i.done])]); let h = 0; for (let i = 0; i < s.length; i++) h = h * 31 + s.charCodeAt(i) | 0; return h; };
+const nxFresh = n => !!n.html && n.src === nxSig(n);
+const NX_OK = /^(DIV|P|BR|H1|H2|H3|PRE|B|STRONG|I|EM|U|S|STRIKE|UL|OL|LI|TABLE|TBODY|TR|TD|BLOCKQUOTE)$/;
+function nxClean(html){
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("script,style,template,iframe,object,svg,math").forEach(e => e.remove());
+  [...doc.body.querySelectorAll("*")].reverse().forEach(e => {
+    if (!NX_OK.test(e.tagName)){ e.replaceWith(...e.childNodes); return; }
+    [...e.attributes].forEach(a => { if (!(e.tagName === "UL" && a.name === "class" && a.value === "ck") && !(e.tagName === "LI" && a.name === "data-done")) e.removeAttribute(a.name); });
+  });
+  return doc.body.innerHTML;
+}
+const nxEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function nxHtml(n){
+  if (nxFresh(n)) return nxClean(n.html);
+  const lines = n.body ? n.body.split("\n") : [];
+  let h = lines.map((l, i) => i ? "<div>" + (nxEsc(l) || "<br>") + "</div>" : "<h1>" + (nxEsc(l) || "<br>") + "</h1>").join("");
+  if (n.items.length) h += '<ul class="ck">' + n.items.map(i => "<li" + (i.done ? ' data-done="1"' : "") + ">" + (nxEsc(i.t) || "<br>") + "</li>").join("") + "</ul>";
+  return h || "<h1><br></h1>";
+}
+function nxRead(root){
+  const lines = [], items = [], all = []; let cur = "";
+  const flush = () => { const t = cur.replace(/\u00a0/g, " ").trimEnd(); if (t.trim()){ lines.push(t); all.push(t); } cur = ""; };
+  (function walk(node){
+    node.childNodes.forEach(c => {
+      if (c.nodeType === 3){ cur += c.data; return; }
+      const tag = c.tagName;
+      if (tag === "BR"){ flush(); return; }
+      if (tag === "LI" && c.parentElement.classList.contains("ck")){
+        flush(); const k = c.cloneNode(true); k.querySelectorAll("ul,ol").forEach(x => x.remove());
+        const t = k.textContent.trim(); if (t){ items.push({ t, done:!!c.dataset.done }); all.push(t); }
+        c.querySelectorAll(":scope > ul, :scope > ol").forEach(x => walk(x)); flush(); return;
+      }
+      if (tag === "TR"){ flush(); cur = [...c.children].map(td => td.textContent.trim()).filter(Boolean).join(" | "); flush(); return; }
+      const block = /^(DIV|P|H1|H2|H3|PRE|UL|OL|LI|TABLE|TBODY|BLOCKQUOTE)$/.test(tag);
+      if (block) flush(); walk(c); if (block) flush();
+    });
+  })(root);
+  flush();
+  return { body:lines.join("\n"), items, title:all[0] || "", all };
+}
+const nxDoc = n => { const d = document.createElement("div"); d.innerHTML = nxHtml(n); return nxRead(d); };
+const nxTitle = n => (nxFresh(n) && n.title) || nxLines(n)[0] || "Catatan baru";
+function nxAsText(n){
+  const d = nxDoc(n), done = new Map(n.items.map(i => [i.t, i.done]));
+  return d.all.map(l => done.has(l) ? (done.get(l) ? "☑ " : "☐ ") + l : l).join("\n");
+}
+
+/* ---------- daftar ---------- */
+const nxPref = (k, d) => { try{ return localStorage.getItem(k) || d; }catch(e){ return d; } };
+const nxSetPref = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+const nxFolders = () => [...new Set([...(state.noteFolders || []), ...nxAll().map(n => n.folder).filter(Boolean)])];
+function nxGroup(n){
+  if (n.pin) return "Disematkan";
+  const diff = -dayDiff(iso(new Date(n.updated)));
+  if (diff <= 0) return "Hari ini";
+  if (diff === 1) return "Kemarin";
+  if (diff <= 7) return "7 hari sebelumnya";
+  if (diff <= 30) return "30 hari sebelumnya";
+  return new Date(n.updated).toLocaleDateString("id-ID", { month:"long", year:"numeric" });
+}
+function nxChips(){
+  const box = $("nx-filters"); box.innerHTML = "";
+  const chip = (f, text) => { const b = mkEl("button", "chip" + (nxFlt === f ? " on" : ""), text); b.type = "button"; b.addEventListener("click", () => { nxFlt = f; buzz(); renderNotes(); }); box.appendChild(b); };
+  chip("all", "Semua"); nxFolders().forEach(f => chip("f:" + f, f)); chip("trash", "Baru dihapus");
+}
+function nxChange(id, fn){ const n = nxAll().find(x => x.id === id); if (!n) return; fn(n); save(); renderNotes(); }
+function nxTrash(id){ nxChange(id, n => { n.deleted = Date.now(); n.updated = Date.now(); }); toast("Dipindah ke Baru dihapus"); }
+function nxRestore(id){ nxChange(id, n => { delete n.deleted; n.updated = Date.now(); }); toast("Catatan dipulihkan"); }
+function nxPurge(list){ state.notes = nxAll().filter(n => !list.includes(n)); list.forEach(dropPhotos); save(); flushNow(); renderNotes(); toast("Dihapus permanen"); }
+function nxSwipe(row, inner, n){
+  let x0 = null, y0, dx = 0, drag = false;
+  inner.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; });
+  inner.addEventListener("pointermove", e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    if (!drag){ if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(e.clientY - y0)) return; drag = true; inner.setPointerCapture(e.pointerId); }
+    inner.style.transform = "translateX(" + Math.max(-130, Math.min(130, dx)) + "px)"; row.dataset.side = dx < 0 ? "del" : "pin";
+  });
+  const end = ok => {
+    if (x0 === null) return; x0 = null; inner.style.transform = ""; delete row.dataset.side;
+    if (!drag) return;
+    inner.dataset.dragged = "1"; setTimeout(() => delete inner.dataset.dragged, 80);
+    if (!ok || Math.abs(dx) < 90) return;
+    buzz();
+    if (dx < 0) n.deleted ? nxSheet("Hapus permanen?", [["Hapus permanen", () => nxPurge([nxAll().find(z => z.id === n.id)]), "danger"]]) : nxTrash(n.id);
+    else n.deleted ? nxRestore(n.id) : nxChange(n.id, z => { z.pin = !z.pin; });
+  };
+  inner.addEventListener("pointerup", () => end(true)); inner.addEventListener("pointercancel", () => end(false));
+}
+function renderNotes(){
+  renderInbox();
+  if (nxFlt.startsWith("f:") && !nxFolders().includes(nxFlt.slice(2))) nxFlt = "all";
+  nxChips();
+  const q = $("nx-q").value.trim().toLowerCase(), trash = nxFlt === "trash", out = $("nx-out"), grid = nxPref("zaims-nx-view", "list") === "grid", sort = nxPref("zaims-nx-sort", "updated");
+  const rows = nxAll().filter(n => !!n.deleted === trash && (!nxFlt.startsWith("f:") || n.folder === nxFlt.slice(2)) && (!q || nxLines(n).join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => (trash ? 0 : !!b.pin - !!a.pin) || (sort === "title" ? nxTitle(a).localeCompare(nxTitle(b)) : sort === "created" ? b.id - a.id : b.updated - a.updated));
+  out.innerHTML = "";
+  if (!rows.length){ out.appendChild(mkEl("div", "empty", q ? "Tidak ada yang cocok" : trash ? "Kosong" : "Belum ada catatan")); return; }
+  let last = null, box = null;
+  rows.forEach(n => {
+    const g = trash ? "Terhapus otomatis setelah 30 hari" : sort === "updated" ? nxGroup(n) : n.pin ? "Disematkan" : "Catatan";
+    if (g !== last){ last = g; box = mkEl("div", grid ? "nx-grid" : "nx-list"); out.append(mkEl("h3", "nx-group", g), box); }
+    const row = mkEl("div", "nx-sw"), b = mkEl("button", "nx-row"); b.type = "button";
+    const when = new Date(n.updated), date = iso(when) === today() ? when.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit" }) : fmtShort(iso(when));
+    const title = nxTitle(n), prev = (nxFresh(n) ? nxDoc(n).all : nxLines(n)).slice(1, grid ? 6 : 2).join(grid ? "\n" : " ");
+    const txt = mkEl("span", "nx-tx"); txt.append(mkEl("b", "", title), mkEl("span", "nx-prev", prev || "Tanpa teks tambahan"), mkEl("small", "", [date, n.folder].filter(Boolean).join("  ·  ")));
+    b.appendChild(txt);
+    const m = (n.photos || []).map(id => media.find(x => x.id === id)).find(x => x && x.url);
+    if (m){ const im = mkEl("img"); im.src = m.url; im.alt = ""; b.appendChild(im); }
+    b.addEventListener("click", () => {
+      if (b.dataset.dragged) return; buzz();
+      if (!n.deleted){ nxOpen(n); return; }
+      nxSheet(title, [["Pulihkan", () => nxRestore(n.id), "pri"], ["Hapus permanen", () => nxPurge([nxAll().find(z => z.id === n.id)]), "danger"]]);
+    });
+    row.appendChild(b); box.appendChild(row); nxSwipe(row, b, n);
+  });
+  out.appendChild(mkEl("div", "muted nx-count", rows.length + " catatan"));
+}
+/* lembar pilihan */
+function nxSheet(title, list){
+  actCourse = null; actAt = Date.now(); actHead(title);
+  const box = mkEl("div", "menu");
+  list.forEach(([t, fn, cls]) => box.appendChild(actBtn(t, () => later(fn), cls)));
+  actBox.appendChild(box); actEl.classList.add("show");
+}
+function nxNewFolder(then){
+  xForm("Folder baru", [["name","Nama folder","text",""]], r => {
+    const name = r.name.slice(0, 24); if (!name) return "Isi nama folder";
+    state.noteFolders = [...new Set([...(state.noteFolders || []), name])];
+    if (then) then(name); else { nxFlt = "f:" + name; save(); renderNotes(); }
   });
 }
-$("mk-add").addEventListener("click", () => courseForm());
+function nxListMenu(){
+  const grid = nxPref("zaims-nx-view", "list") === "grid", set = (k, v) => () => { nxSetPref(k, v); renderNotes(); };
+  const list = [["Folder baru", () => nxNewFolder()], [grid ? "Tampilan daftar" : "Tampilan galeri", set("zaims-nx-view", grid ? "list" : "grid")],
+    ["Urutkan: terakhir diubah", set("zaims-nx-sort", "updated")], ["Urutkan: tanggal dibuat", set("zaims-nx-sort", "created")], ["Urutkan: judul", set("zaims-nx-sort", "title")]];
+  if (nxFlt.startsWith("f:")) list.push(["Hapus folder ini", () => {
+    const f = nxFlt.slice(2); state.noteFolders = (state.noteFolders || []).filter(x => x !== f);
+    nxAll().forEach(n => { if (n.folder === f) delete n.folder; }); nxFlt = "all"; save(); renderNotes(); toast("Folder dihapus, catatan tetap ada");
+  }, "danger"]);
+  if (nxFlt === "trash") list.push(["Kosongkan Baru dihapus", () => nxSheet("Hapus semua permanen?", [["Hapus permanen", () => nxPurge(nxAll().filter(n => n.deleted)), "danger"]]), "danger"]);
+  nxSheet("Notes", list);
+}
+
+/* ---------- editor ---------- */
+const nxEd = $("nx-text");
+function nxStore(){   // simpan otomatis setiap ada perubahan; catatan kosong tidak disimpan
+  if (!nxNote) return;
+  const html = nxClean(nxEd.innerHTML), tmp = document.createElement("div"); tmp.innerHTML = html;
+  const d = nxRead(tmp);
+  Object.assign(nxNote, { html, body:d.body, items:d.items, title:d.title.slice(0, 120), updated:Date.now() });
+  nxNote.src = nxSig(nxNote);
+  const all = nxAll(), i = all.findIndex(n => n.id === nxNote.id);
+  if (nxHas(nxNote)){ if (i < 0) all.push(nxCopy(nxNote)); else all[i] = nxCopy(nxNote); }
+  else if (i >= 0) all.splice(i, 1);
+  else return;
+  save(); nxDate(); nxLinks();
+}
+function nxDate(){ $("nx-date").textContent = new Date(nxNote.updated).toLocaleString("id-ID", { dateStyle:"long", timeStyle:"short" }) + ", " + (nxLines(nxNote).join(" ").match(/\S+/g) || []).length + " kata"; }
+function nxLinks(){
+  const box = $("nx-links"); box.innerHTML = "";
+  const text = [nxNote.body, ...nxNote.items.map(i => i.t)].join(" ");
+  [...new Set(text.match(/\bhttps?:\/\/[^\s<>"']+|\bwww\.[^\s<>"']+/gi) || [])].forEach(raw => {
+    const u = raw.replace(/[.,;:!?)\]]+$/, ""), a = mkEl("a", "", u);
+    a.href = /^www\./i.test(u) ? "https://" + u : u; a.target = "_blank"; a.rel = "noopener noreferrer"; box.appendChild(a);
+  });
+}
+function nxPhotos(){
+  if (!nxNote) return;
+  const box = $("nx-photos"); box.innerHTML = "";
+  (nxNote.photos || []).forEach(id => {
+    const m = media.find(x => x.id === id), cell = mkEl("div", "nx-ph");
+    if (m && m.url){ const im = mkEl("img"); im.src = m.url; im.alt = "Foto catatan"; im.addEventListener("click", () => { $("nx-zoom").firstElementChild.src = m.url; $("nx-zoom").hidden = false; }); cell.appendChild(im); }
+    else cell.appendChild(mkEl("span", "muted", "Memuat foto…"));
+    const x = mkEl("button", "x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Hapus foto");
+    x.addEventListener("click", () => openMenu("Hapus foto ini?", null, "Hapus foto", null, () => {
+      if (!nxNote) return;
+      nxNote.photos = nxNote.photos.filter(p => p !== id); nxStore(); if (m) removeMedia(m); nxPhotos();
+    }));
+    cell.appendChild(x); box.appendChild(cell);
+  });
+}
+async function nxAddPhotos(files){
+  if (!nxNote) return;
+  const note = nxNote;
+  for (const f of files){
+    try{
+      const blob = await compressImage(normFile(f)), id = nid();
+      const m = { id, name:"catatan-" + id + ".jpg", kind:"image", blob, url:URL.createObjectURL(blob), path:null, note:note.id };
+      media.push(m); dbPut(m);
+      const open = nxNote && nxNote.id === note.id, target = open ? nxNote : nxAll().find(n => n.id === note.id) || note;
+      target.photos = (target.photos || []).concat(id);
+      if (open) nxStore();
+      else { target.updated = Date.now(); if (!nxAll().includes(target)) state.notes.push(target); save(); }
+    }catch(e){ toast("Foto tidak bisa dibuka, coba foto lain"); }
+  }
+  nxPhotos(); renderNotes(); uploadPending();
+}
+function nxFill(){ nxEd.innerHTML = nxHtml(nxNote); nxDate(); nxLinks(); nxPhotos(); }
+function nxOpen(n){
+  nxNote = n ? nxCopy(n) : { id:Date.now(), body:"", items:[], pin:false, updated:Date.now() };
+  if (!n && nxFlt.startsWith("f:")) nxNote.folder = nxFlt.slice(2);
+  $("nx-edit").hidden = false; document.body.style.overflow = "hidden"; $("nx-body").scrollTop = 0; nxRange = null; nxWant = {}; nxEd.removeAttribute("inputmode"); nxFill(); nxPanel(false); nxFit(); nxKbd(); $("nx-tbl").hidden = true; nxMarks();
+  document.execCommand("defaultParagraphSeparator", false, "div");
+  nxPushed = false;
+}
+function nxClose(fromBack){
+  if (!nxNote) return;
+  dikteStop(); nxNote = null; $("nx-edit").hidden = true; document.body.style.overflow = ""; document.activeElement && document.activeElement.blur();
+  if (nxPushed && !fromBack){ nxSkip++; history.back(); }
+  nxPushed = false; flushNow(); renderNotes();
+}
+function nxSync(){   // data berubah dari perangkat lain atau dari luar editor
+  if (nxNote){
+    const n = nxAll().find(x => x.id === nxNote.id);
+    if (n && n.deleted) nxClose();
+    else if (n && n.updated > nxNote.updated){ nxNote = nxCopy(n); nxFill(); }
+  }
+  renderNotes();
+}
+/* posisi kursor */
+let nxRange = null;
+const nxAt = sel => { if (!nxRange) return null; let e = nxRange.startContainer; if (e.nodeType === 3) e = e.parentElement; const f = e && e.closest(sel); return f && nxEd.contains(f) && f !== nxEd ? f : null; };
+function nxCaret(){
+  const s = getSelection();
+  if (s.rangeCount && nxEd.contains(s.anchorNode)){ nxRange = s.getRangeAt(0).cloneRange(); $("nx-tbl").hidden = !nxAt("td"); nxMarks(); }
+}
+document.addEventListener("selectionchange", nxCaret);
+let nxVh = 0, nxWant = {};
+const nxKbd = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; nxVh = Math.max(nxVh, h); return nxVh - h > 150; };
+function nxFocus(){
+  if (nxKbd()) nxEd.removeAttribute("inputmode"); else nxEd.setAttribute("inputmode", "none");
+  nxEd.focus({ preventScroll:true });
+  const s = getSelection();
+  if (nxRange && nxEd.contains(nxRange.startContainer)){ s.removeAllRanges(); s.addRange(nxRange); return; }
+  let el = nxEd.lastElementChild || nxEd;
+  while (el.lastElementChild && el.lastElementChild.tagName !== "BR") el = el.lastElementChild;
+  const r = document.createRange(); r.selectNodeContents(el);
+  if (el.lastChild && el.lastChild.nodeName === "BR") r.setEndBefore(el.lastChild);
+  r.collapse(false); s.removeAllRanges(); s.addRange(r); nxRange = r.cloneRange();
+}
+/* sorot semua gaya yang sedang aktif */
+const NX_INLINE = ["bold","italic","underline","strikeThrough"];
+function nxMarks(){
+  if (!nxNote) return;
+  const has = !!(nxRange && nxEd.contains(nxRange.startContainer));
+  let el = has ? nxRange.startContainer : nxEd.firstElementChild || nxEd; if (el.nodeType === 3) el = el.parentElement;
+  const up = sel => { const f = el.closest(sel); return f && f !== nxEd && nxEd.contains(f) ? f : null; };
+  const li = up("li"), list = li && li.parentElement, head = up("h1,h2,h3"), pre = up("pre");
+  const block = head ? head.tagName.toLowerCase() : pre ? "pre" : li ? "" : "div";
+  const on = { check:!!(list && list.classList.contains("ck")), bullet:!!(list && list.tagName === "UL" && !list.classList.contains("ck")), insertOrderedList:!!(list && list.tagName === "OL"), table:!!up("td") };
+  NX_INLINE.forEach(k => on[k] = k in nxWant ? nxWant[k] : has && document.queryCommandState(k));
+  $("nx-edit").querySelectorAll("[data-cmd]").forEach(b => {
+    const c = b.dataset.cmd; if (c === "undo" || c === "redo" || b.closest("#nx-tbl")) return;
+    b.disabled = (c === "bold" && !!head) || ((c === "indent" || c === "outdent") && !li);
+    const active = !b.disabled && (c === "formatBlock" ? b.dataset.val === block : !!on[c]);
+    b.classList.toggle("on", active);
+    if (c !== "indent" && c !== "outdent") b.setAttribute("aria-pressed", active);
+  });
+}
+function nxCmd(cmd, val){
+  nxFocus();
+  if (cmd === "formatBlock"){   // judul/subjudul/mono keluar dulu dari daftar
+    const ul = nxAt("li") && nxAt("ul,ol");
+    if (ul){ document.execCommand(ul.tagName === "OL" ? "insertOrderedList" : "insertUnorderedList"); nxCaret(); }
+  } else if ((cmd === "check" || cmd === "bullet" || cmd === "insertOrderedList") && nxAt("h1,h2,h3,pre")){
+    document.execCommand("formatBlock", false, "div"); nxCaret();
+  }
+  if (NX_INLINE.includes(cmd) && getSelection().isCollapsed && !nxKbd()) nxWant[cmd] = !(cmd in nxWant ? nxWant[cmd] : document.queryCommandState(cmd));
+  if (cmd === "check"){
+    const ul = nxAt("ul");
+    if (ul && ul.classList.contains("ck")) document.execCommand("insertUnorderedList");
+    else { if (!ul) document.execCommand("insertUnorderedList"); nxCaret(); const u = nxAt("ul"); if (u) u.classList.add("ck"); }
+  } else if (cmd === "bullet"){
+    const ul = nxAt("ul");
+    if (ul && ul.classList.contains("ck")) ul.classList.remove("ck"); else document.execCommand("insertUnorderedList");
+  } else if (cmd === "table"){
+    if (nxAt("td")){ toast("Kursor sudah di dalam tabel"); return; }
+    const row = "<tr><td><br></td><td><br></td></tr>";
+    document.execCommand("insertHTML", false, "<table><tbody>" + row + row + "</tbody></table><div><br></div>");
+    const td = [...nxEd.querySelectorAll("table")].find(t => !t.textContent.trim());
+    if (td){ const r = document.createRange(); r.setStart(td.querySelector("td"), 0); r.collapse(true); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  } else if (cmd === "row" || cmd === "col" || cmd === "delrow" || cmd === "delcol" || cmd === "deltable"){
+    const td = nxAt("td"); if (!td) return;
+    const tr = td.parentElement, table = td.closest("table"), i = [...tr.children].indexOf(td), rows = [...table.querySelectorAll("tr")];
+    const cell = () => { const c = document.createElement("td"); c.appendChild(document.createElement("br")); return c; };
+    if (cmd === "row"){ const r = document.createElement("tr"); [...tr.children].forEach(() => r.appendChild(cell())); tr.after(r); }
+    else if (cmd === "col") rows.forEach(r => r.children[i] ? r.children[i].after(cell()) : r.appendChild(cell()));
+    else if (cmd === "delrow" && rows.length > 1) tr.remove();
+    else if (cmd === "delcol" && tr.children.length > 1) rows.forEach(r => r.children[i] && r.children[i].remove());
+    else table.remove();
+  } else document.execCommand(cmd, false, val);
+  nxCaret(); nxStore(); nxMarks();
+}
+function nxPanel(on){ $("nx-fmt").hidden = !on; $("nx-aa").classList.toggle("on", on); }
+function nxFit(){ const v = window.visualViewport, el = $("nx-edit"); if (!v) return; el.style.height = v.height + "px"; el.style.top = v.offsetTop + "px"; el.style.bottom = "auto"; }
+if (window.visualViewport) ["resize","scroll"].forEach(ev => visualViewport.addEventListener(ev, () => { if (nxNote) nxFit(); }));
+
+// tombol toolbar tidak boleh mengambil fokus (keyboard tetap terbuka)
+$("nx-edit").querySelectorAll(".nx-fmt button,.nx-tbl button,.nx-foot button,#nx-undo,#nx-redo").forEach(b => b.addEventListener("pointerdown", e => e.preventDefault()));
+$("nx-edit").querySelectorAll("[data-cmd]").forEach(b => b.addEventListener("click", () => { buzz(); nxCmd(b.dataset.cmd, b.dataset.val); }));
+$("nx-aa").addEventListener("click", () => { buzz(); nxPanel($("nx-fmt").hidden); });
+nxEd.addEventListener("input", e => {
+  nxWant = {};
+  if (e.inputType === "insertParagraph"){ nxCaret(); const li = nxAt("li"); if (li) li.removeAttribute("data-done"); }
+  nxStore();
+});
+nxEd.addEventListener("paste", e => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain")); });
+nxEd.addEventListener("drop", e => e.preventDefault());
+nxEd.addEventListener("pointerdown", e => {   // ketuk lingkaran = centang
+  const li = e.target.closest("ul.ck > li");
+  if (!li || e.clientX - li.getBoundingClientRect().left > 34){   // ketuk area tulis = baru munculkan keyboard
+    if (nxEd.getAttribute("inputmode") === "none"){ nxEd.removeAttribute("inputmode"); nxEd.blur(); }
+    return;
+  }
+  e.preventDefault(); buzz(); li.dataset.done ? li.removeAttribute("data-done") : li.dataset.done = "1"; nxStore();
+});
+nxEd.addEventListener("click", () => {   // pasang gaya yang dipilih sebelum keyboard muncul
+  const want = nxWant; nxWant = {};
+  Object.entries(want).forEach(([k, v]) => { if (document.queryCommandState(k) !== v) document.execCommand(k); });
+  nxMarks();
+});
+$("nx-new").addEventListener("click", () => { buzz(); if (nxFlt === "trash") nxFlt = "all"; nxOpen(); });
+$("nx-back").addEventListener("click", () => nxClose());
+$("nx-opt").addEventListener("click", () => { buzz(); nxListMenu(); });
+$("nx-foto").addEventListener("click", () => $("nx-file").click());
+$("nx-file").addEventListener("change", e => { const f = [...e.target.files]; e.target.value = ""; nxAddPhotos(f); });
+$("nx-zoom").addEventListener("click", () => { $("nx-zoom").hidden = true; });
+$("nx-q").addEventListener("input", renderNotes);
+$("nx-share").addEventListener("click", async () => {
+  if (!nxHas(nxNote)){ toast("Tulis sesuatu dulu"); return; }
+  const text = nxAsText(nxNote);
+  try{
+    if (navigator.share) await navigator.share({ title:nxTitle(nxNote), text });
+    else { await navigator.clipboard.writeText(text); toast("Teks disalin"); }
+  }catch(e){ if (e.name !== "AbortError") toast("Gagal membagikan"); }
+});
+$("nx-more").addEventListener("click", () => {
+  if (!nxHas(nxNote)){ nxClose(); return; }
+  document.activeElement && document.activeElement.blur();
+  const move = f => { if (!nxNote) return; if (f) nxNote.folder = f; else delete nxNote.folder; nxStore(); toast(f ? "Dipindah ke " + f : "Dikeluarkan dari folder"); };
+  nxSheet(nxTitle(nxNote), [
+    [nxNote.pin ? "Lepas sematan" : "Sematkan", () => { nxNote.pin = !nxNote.pin; nxStore(); }],
+    ["Pindah ke folder", () => nxSheet("Pindah ke folder", [...nxFolders().map(f => [f, () => move(f)]), ["Tanpa folder", () => move("")], ["Folder baru", () => nxNewFolder(move), "pri"]])],
+    ["Duplikat", async () => {
+      const src = nxCopy(nxNote), ids = src.photos || [], copy = { ...src, id:nid(), pin:false, photos:[], updated:Date.now() };
+      nxAll().push(copy);
+      ids.forEach(pid => { const m = media.find(x => x.id === pid); if (!m || !m.blob) return; const id = nid(), c = { ...m, id, name:"catatan-" + id + ".jpg", url:URL.createObjectURL(m.blob), path:null, note:copy.id }; media.push(c); dbPut(c); copy.photos.push(id); });
+      save(); uploadPending(); nxClose(); toast(copy.photos.length < ids.length ? "Diduplikat, sebagian foto belum termuat" : "Catatan diduplikat");
+    }],
+    ["Salin teks", async () => { try{ await navigator.clipboard.writeText(nxAsText(nxNote)); toast("Teks disalin"); }catch(e){ toast("Gagal menyalin"); } }],
+    ["Hapus catatan", () => { const id = nxNote.id; nxClose(); nxTrash(id); }, "danger"]]);
+});
+
+/* ---------- inbox di beranda ---------- */
+function renderInbox(){
+  const box = $("ib-list"); box.innerHTML = "";
+  (state.notes || []).filter(n => !n.deleted && n.folder === "Inbox").sort((a, b) => b.updated - a.updated).slice(0, 3).forEach(n => {
+    const b = mkEl("button", "ib-item"); b.type = "button";
+    const when = new Date(n.updated);
+    b.append(mkEl("span", "", nxTitle(n)), mkEl("small", "", iso(when) === today() ? when.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit" }) : fmtShort(iso(when))));
+    b.addEventListener("click", () => { buzz(); nxOpen(n); });
+    box.appendChild(b);
+  });
+  $("ib-all").hidden = !box.children.length;
+}
+function ibGrow(){
+  const t = $("ib-text"); t.style.height = "auto"; if (t.scrollHeight) t.style.height = Math.min(220, t.scrollHeight + 2) + "px";
+  $("ib-send").disabled = !t.value.trim(); nxSetPref("zaims-inbox-draft", t.value);
+}
+function ibSend(){
+  const raw = $("ib-text").value.trim(); if (!raw) return;
+  const body = [], items = [];
+  raw.split("\n").forEach(l => { const m = l.match(/^\s*(?:-|\*|\[\s?\])\s+(.+)/); if (m) items.push({ t:m[1].trim(), done:false }); else if (l.trim()) body.push(l.trim()); });
+  nxAll().push({ id:nid(), body:body.join("\n"), items, pin:false, folder:"Inbox", updated:Date.now() });
+  save(); $("ib-text").value = ""; ibGrow(); $("ib-text").blur(); buzz(); renderNotes(); toast("Masuk ke catatan");
+}
+$("ib-text").value = nxPref("zaims-inbox-draft", ""); ibGrow();
+$("ib-text").addEventListener("input", ibGrow);
+$("ib-text").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)){ e.preventDefault(); ibSend(); } });
+$("ib-send").addEventListener("click", ibSend);
+$("ib-all").addEventListener("click", () => { buzz(); nxFlt = "f:Inbox"; go("notes", 4); });
+renderInbox();
+
+/* ---------- gambar tangan ---------- */
+const dw = $("nx-draw"), cv = dw.querySelector("canvas"), cx = cv.getContext("2d");
+let dwColor = "#111113", dwSize = 4, dwHist = [], dwDown = false, dwUsed = false;
+const dwPos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+function dwOpen(){
+  document.activeElement && document.activeElement.blur(); dw.hidden = false;
+  const r = cv.getBoundingClientRect(); cv.width = r.width * 2; cv.height = r.height * 2;
+  cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.lineCap = cx.lineJoin = "round"; dwHist = []; dwUsed = false;
+}
+cv.addEventListener("pointerdown", e => {
+  dwHist.push(cx.getImageData(0, 0, cv.width, cv.height)); if (dwHist.length > 15) dwHist.shift();
+  dwDown = dwUsed = true; cv.setPointerCapture(e.pointerId); const [x, y] = dwPos(e);
+  cx.strokeStyle = dwColor; cx.lineWidth = dwSize * 2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + .1, y); cx.stroke();
+});
+cv.addEventListener("pointermove", e => { if (!dwDown) return; const [x, y] = dwPos(e); cx.lineTo(x, y); cx.stroke(); });
+["pointerup","pointercancel"].forEach(ev => cv.addEventListener(ev, () => { dwDown = false; }));
+dw.querySelectorAll("[data-pen]").forEach(b => b.addEventListener("click", () => {
+  [dwColor, dwSize] = b.dataset.pen.split(","); dwSize = +dwSize; buzz();
+  dw.querySelectorAll("[data-pen]").forEach(x => x.classList.toggle("on", x === b));
+}));
+$("dw-undo").addEventListener("click", () => { const d = dwHist.pop(); if (d) cx.putImageData(d, 0, 0); });
+$("dw-x").addEventListener("click", () => { dw.hidden = true; });
+$("dw-ok").addEventListener("click", () => { dw.hidden = true; if (dwUsed) cv.toBlob(b => nxAddPhotos([new File([b], "gambar.png", { type:"image/png" })]), "image/png"); });
+$("nx-pen").addEventListener("click", () => { buzz(); dwOpen(); });
 
 /* ---------- dikte suara ke catatan ---------- */
 let dk = null;
-function dikteUI(on){ const b = $("nx-mic"); b.textContent = on ? "Berhenti merekam" : "Dikte suara"; b.classList.toggle("pri", on); b.setAttribute("aria-pressed", on); }
+function dikteUI(on){ const b = $("nx-mic"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
 function dikteStop(){ const r = dk; dk = null; dikteUI(false); if (r) try{ r.stop(); }catch(e){} }
 function dikteStart(){
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2746,8 +3159,7 @@ function dikteStart(){
   r.onresult = e => {
     if (!nxNote || nxNote.id !== id) return;
     const t = e.results[e.results.length - 1][0].transcript.trim(); if (!t) return;
-    nxNote.body += (nxNote.body && !/\s$/.test(nxNote.body) ? " " : "") + t;
-    $("nx-text").value = nxNote.body; nxGrow(); nxStore();
+    nxFocus(); document.execCommand("insertText", false, t + " "); nxStore();
   };
   r.onerror = e => { if (e.error !== "no-speech" && dk === r){ dikteStop(); toast(e.error === "not-allowed" ? "Izin mikrofon ditolak" : "Dikte berhenti, coba lagi"); } };
   r.onend = () => { if (dk !== r) return; try{ r.start(); }catch(e){ dikteStop(); } };   // lanjut sampai dihentikan
@@ -2844,7 +3256,7 @@ function applyRemote(d){
   if (!Array.isArray(state.sched) || state.sched.length !== 7) state.sched = [[],[],[],[],[],[],[]];
   state.tasks.forEach(t => { if (!t.synced || state.schedV !== 2) syncTaskSched(t); }); state.schedV = 2;
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
-  renderAll(); renderWeek(); renderAgenda(); renderTasks(); reconcileMedia();
+  renderAll(); renderWeek(); renderAgenda(); renderTasks(); reconcileMedia(); applyTheme();
 }
 
 function queuePush(){
@@ -2944,9 +3356,9 @@ function auErr(e){
 $("au-form").addEventListener("submit", async ev => {
   ev.preventDefault();
   const email = $("au-email").value.trim(), pass = $("au-pass").value, btn = $("au-go");
-  if (!email || !/^\S+@\S+\.\S+$/.test(email)){ auSay("Isi email yang valid."); $("au-email").focus(); return; }
-  if (pass.length < 6){ auSay("Kata sandi minimal 6 karakter."); $("au-pass").focus(); return; }
-  if (auMode === "up" && pass !== $("au-pass2").value){ auSay("Kata sandi tidak sama."); $("au-pass2").focus(); return; }
+  if (!email || !/^\S+@\S+\.\S+$/.test(email)){ auSay("Isi email yang valid."); return; }
+  if (pass.length < 6){ auSay("Kata sandi minimal 6 karakter."); return; }
+  if (auMode === "up" && pass !== $("au-pass2").value){ auSay("Kata sandi tidak sama."); return; }
   btn.disabled = true; auSay("");
   try{
     if (auMode === "up"){
@@ -3744,7 +4156,6 @@ function aiOpen(){
   aiWarm();
   ai.classList.add('show');
   $('#aiKey').hidden=true;aiView();aiSuggest();
-  setTimeout(()=>{const f=aiKey()?$('#aiI'):$('#aiKi');f.focus()},350);
 }
 function aiClose(){if(typeof aiVoiceStop==='function')aiVoiceStop();ai.classList.remove('show');if(document.activeElement)document.activeElement.blur()}
 const ai=document.createElement('div');ai.className='sheet';ai.id='ai';ai.style.zIndex=40;
@@ -3761,14 +4172,14 @@ ai.addEventListener('click',e=>{
   const b=e.target.closest('[data-s],[data-p],[data-att]');if(!b)return;
   if(b.dataset.att!==undefined){if(b.dataset.att==='krs')$('#aiI').value='Buat jadwal kuliah dari KRS ini';return $('#aiFile').click()}
   if(b.dataset.s)return aiSend(b.dataset.s);
-  const i=$('#aiI');i.value=b.dataset.p;i.focus();
+  $('#aiI').value=b.dataset.p;
 });
-$('#aiGear').addEventListener('click',()=>{$('#aiKey').hidden=!$('#aiKey').hidden;aiView();if(!$('#aiKey').hidden)$('#aiKi').focus()});
+$('#aiGear').addEventListener('click',()=>{$('#aiKey').hidden=!$('#aiKey').hidden;aiView()});
 function aiSave(){
   const v=$('#aiKi').value.trim();if(!v)return;
   aiMem=v;try{localStorage.setItem(AI_KEY,v)}catch(x){}
   aiForget();aiWarm();
-  $('#aiKi').value='';$('#aiKey').hidden=true;aiView();aiSuggest();$('#aiI').focus();
+  $('#aiKi').value='';$('#aiKey').hidden=true;aiView();aiSuggest();
 }
 let aiImg=null;
 function aiPrevSet(){
@@ -3785,7 +4196,7 @@ async function aiPick(f){
   if(pdf||teks){
     if(f.size>(pdf?10e6:3e5)){aiAdd('a','File terlalu besar (PDF maks 10 MB, teks maks 300 KB)');return}
     try{const d=await readDataUrl(f);if(aiImg&&aiImg.url)URL.revokeObjectURL(aiImg.url);
-      aiImg={data:d.split(',')[1],mime:pdf?'application/pdf':'text/plain',url:'',name:f.name};aiPrevSet();$('#aiI').focus()}
+      aiImg={data:d.split(',')[1],mime:pdf?'application/pdf':'text/plain',url:'',name:f.name};aiPrevSet()}
     catch(e){aiAdd('a','File gagal dibaca')}
     return;
   }
@@ -3794,7 +4205,7 @@ async function aiPick(f){
   try{
     const b=await compressImage(f,1400,.72),d=await readDataUrl(b);
     if(aiImg)URL.revokeObjectURL(aiImg.url);
-    aiImg={data:d.split(',')[1],mime:'image/jpeg',url:URL.createObjectURL(b)};aiPrevSet();$('#aiI').focus();
+    aiImg={data:d.split(',')[1],mime:'image/jpeg',url:URL.createObjectURL(b)};aiPrevSet();
   }catch(e){aiImg=null;aiPrevSet();aiAdd('a',String(e&&e.message||'Gambar gagal diproses'))}
 }
 function aiGo(){
@@ -3827,7 +4238,7 @@ function aiVoiceStart(){
   r.onend=()=>{
     aiVoiceOn=false;aiVoiceUI(false);aiRec=null;
     const v=$('#aiI');
-    if(aiVoiceText){if(AI_VOICE_AUTOSEND)aiGo();else{v.focus();try{v.setSelectionRange(v.value.length,v.value.length)}catch(x){}}}
+    if(aiVoiceText){if(AI_VOICE_AUTOSEND)aiGo();}
   };
   try{r.start()}catch(e){aiVoiceOn=false;aiVoiceUI(false)}
 }
